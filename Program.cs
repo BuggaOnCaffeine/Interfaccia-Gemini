@@ -53,7 +53,7 @@ namespace Interfaccia_Gemini
                                                             new JsonSerializerOptions
                                                             {
                                                                 WriteIndented = true,
-                                                                PropertyNamingPolicy = JsonNamingPolicy.CamelCase, //"Contents" in "contents"
+                                                                PropertyNamingPolicy = JsonNamingPolicy.CamelCase, //lo so, non sono una brava persona, ma è più comodo così, non mi odi prossima volta metto apposto i campi di classe e parametri 
                                                                 IncludeFields = true 
                                                             });
 
@@ -67,7 +67,7 @@ namespace Interfaccia_Gemini
                         .ReadAsStringAsync()
                         .Result;
 
-                    if (!response.IsSuccessStatusCode)
+                    if (!response.IsSuccessStatusCode) //comodità per debug, in caso di errore mostra il messaggio di errore restituito dall'api, se presente, altrimenti mostra solo lo status code
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine($"\n[ERRORE API] Status: {response.StatusCode}");
@@ -93,7 +93,7 @@ namespace Interfaccia_Gemini
 
                         history.Add(new Content("model", reply));
                     }
-                    catch (Exception ex)
+                    catch (Exception ex) //dato che parsiamo
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine($"\n[ERRORE IMPREVISTO]: {ex.Message}\n");
