@@ -1,0 +1,26 @@
+﻿<Window x:Class="Gemini_UI_API.HistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestione Cronologia Messaggi" Height="400" Width="500" WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Fai doppio clic sulla colonna 'Messaggio' per modificarlo:" Margin="0,0,0,10" FontWeight="Bold"/>
+
+        <DataGrid Name="dgHistory" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="True" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ruolo (Chi parla)" Binding="{Binding Role}" Width="100" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Messaggio (Editabile)" Binding="{Binding DisplayText, Mode=TwoWay}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Name="btnEliminaSelezionato" Content="Elimina Messaggio ❌" Padding="10,5" Margin="0,0,10,0" Click="btnEliminaSelezionato_Click" Background="#FFC107"/>
+            <Button Name="btnSalva" Content="Salva Modifiche  💾" Padding="15,5" Click="btnSalva_Click" Background="#4CAF50" Foreground="White" FontWeight="Bold"/>
+        </StackPanel>
+    </Grid>
+</Window>
